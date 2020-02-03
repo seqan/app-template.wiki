@@ -25,6 +25,8 @@ User needs to install cookiecutter (via `pip`). There can be questions for licen
 ### Github repository
 User has to clone this repository (`git clone`). The repository content is fixed – user has to set app name etc by editing files. Updates here can be possibly pulled to existing apps. The checkout is already a git repository, but usually users want to create their own – does it lead to confusion? How about forking? Documentation needed!
 
+Have a look at: https://help.github.com/en/github/creating-cloning-and-archiving-repositories/creating-a-template-repository
+
 ### tar-file
 User downloads and extracts a tar file and can start his/her own git project. The repository content is fixed – user has to set app name etc by editing files. Updates not possible.
 
