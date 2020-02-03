@@ -47,6 +47,7 @@ User downloads and extracts a tar file and can start his/her own git project. Th
 Nice to have
 - [ ] clang-tidy
 - [ ] CD: create msi/tar package automatically
+- [ ] having graphs for papers :)
 
 Decisions
 - [ ] happy with naming?
