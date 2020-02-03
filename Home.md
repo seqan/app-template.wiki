@@ -50,7 +50,7 @@ Nice to have
 - [ ] benchmarks should produce graphs for papers :)
 
 Decisions
-- [ ] happy with naming?
-- [ ] divide the CMake into multiple ones to separate test and build?
-- [ ] add actual cookiecutter skript?
-- [ ] gtest not as submodule but fetched during CMake?
+- [x] happy with naming? yes :)
+- [x] divide the CMake into multiple ones to separate test and build? divide
+- [x] add actual cookiecutter skript? maybe, but only one system
+- [x] gtest not as submodule but fetched during CMake? fetch it or make it optional
