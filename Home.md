@@ -48,6 +48,7 @@ Nice to have
 - [ ] clang-tidy
 - [ ] CD: create msi/tar package automatically
 - [ ] benchmarks should produce graphs for papers :)
+- [ ] corporate app website. github.io? https://readthedocs.org/? jekyll? https://www.sphinx-doc.org/en/stable/?
 
 Decisions
 - [x] happy with naming? yes :)
