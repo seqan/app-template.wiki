@@ -9,11 +9,18 @@
 * files `CMakeLists.txt` `.gitignore` `INSTALL.md` `LICENSE.md` `README.md` `.travis.yml`
 
 ## Tests
-* `api` whitebox tests (e.g. unit)
-* `cli` blackbox tests (run program from command-line, compare output)
-* `data` input/output files mainly for blackbox tests (fetch large files on demand from data base)
+* `api` unit tests, class tests
+* `cli` tests that run program from command-line (as black box), compare output
+* `data` input/output files mainly for cli tests (fetch large files on demand from data base)
 * `benchmark` evaluate run time, disk usage and memory consumption
-* `coverage` (for whitebox tests?)
+* `coverage` (for api tests)
+
+### CLI test
+* ideas: C++ in the style of Googletest, Bash, Python
+* fetch test files from databases into a `build/data` directory
+    - RNA: [https://rfam.org](https://rfam.org)
+    - Protein: [https://www.rcsb.org](https://www.rcsb.org)
+    - DNA: [https://www.ncbi.nlm.nih.gov/genome/](https://www.ncbi.nlm.nih.gov/genome/)
 
 ***
 
@@ -40,8 +47,8 @@ User downloads and extracts a tar file and can start his/her own git project. Th
 - [x] create a CMake file to build the project with seqan3
 - [x] api test
 - [x] Travis CI
-- [ ] put example (fasta) files into `data/`
-- [ ] cli test – problem: random/float/timestamps – idea: regex to compare output
+- [ ] put a small example FastQ file into `test/data/`
+- [ ] cli test – problem: random/float/timestamps – idea: regex option to compare output
 - [ ] coverage test
 - [ ] benchmarks
 - [ ] doxygen script and example tutorial
@@ -56,4 +63,11 @@ Decisions
 - [x] happy with naming? yes :)
 - [x] divide the CMake into multiple ones to separate test and build? divide
 - [x] add actual cookiecutter skript? maybe, but only one system
-- [x] gtest not as submodule but fetched during CMake? fetch it or make it optional
+
+## Open/current tasks
+- [x] create a design for CLI test => Jörg
+- [x] enable test file download from data bases through CMake => Marcel
+- [x] change the give_me_five example into a fastq conversion app => Mitra
+- [ ] gtest not as submodule, but fetched during CMake execution like in SeqAn3
+- [ ] put a small example FastQ file into `test/data/` as basis for cli test
+- [ ] set up a coverage test in `test/coverage/`
