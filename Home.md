@@ -69,5 +69,5 @@ Decisions
 - [x] enable test file download from data bases through CMake => Marcel
 - [x] change the give_me_five example into a fastq conversion app => Mitra
 - [ ] gtest not as submodule, but fetched during CMake execution like in SeqAn3
-- [ ] put a small example FastQ file into `test/data/` as basis for cli test
+- [x] put a small example FastQ file into `test/data/` as basis for tests => Mitra
 - [ ] set up a coverage test in `test/coverage/`
