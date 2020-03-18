@@ -15,8 +15,52 @@
 * `benchmark` evaluate run time, disk usage and memory consumption
 * `coverage` (for api tests)
 
-### CLI test
-* ideas: C++ in the style of Googletest, Bash, Python
+## CLI test
+* ideas: **C++ in the style of Googletest** (preferred because already known) or Bash or Python
+
+```cpp
+TEST(cli_test, cout_and_cerr_unformatted)
+{
+  expected_stdout = ...
+  expected_stderr = ...
+  testing::internal::CaptureStdout();
+  testing::internal::CaptureStderr();
+  EXPECT_EQ(std::system("./app in.fastq"), 0);
+  EXPECT_STREQ(testing::internal::GetCapturedStdout(), expected_stdout);
+  EXPECT_STREQ(testing::internal::GetCapturedStderr(), expected_stderr);
+}
+
+TEST(cli_test, cout_with_regex)
+{
+  expected_regex_out = ... // contains regular expressions for float numbers etc.
+  testing::internal::CaptureStdout();
+  EXPECT_EQ(std::system("./app in.fastq"), 0);
+  EXPECT_TRUE(validate_regex(testing::internal::GetCapturedStdout(), expected_regex_out, 2.2f, 9);
+              // validate_regex: to be implemented, accepts a parameter pack of validation values
+              // which correspond to the extracted regex values and can be verified through 
+              // EXPECT_FLOAT_EQ etc., needs also a syntax to ignore verification of certain values.
+}
+
+TEST(cli_test, formatted_file)
+{
+  expected_sequence_records = ...
+  EXPECT_EQ(std::system("./app in.fastq -o "DATADIR"out.fasta"), 0); 
+              // DATADIR is a macro containing the path to the data directory (set by CMake)
+  EXPECT_TRUE(compare_fasta(DATADIR"out.fasta", expected_sequence_records));
+              // compare_fasta: to be implemented for std::filesystem::path
+}
+
+TEST(cli_test, formatted_stdout)
+{
+  expected_sequence_records = ...
+  EXPECT_EQ(std::system("./app in.fastq"), 0);
+  std:string stdout = testing::internal::GetCapturedStdout();
+  EXPECT_TRUE(compare_fasta(stdout, expected_sequence_records));
+              // compare_fasta: to be implemented for std::string
+}
+```
+**Alternative:** We can omit the `testing::internal::` functions of test and instead pipe the output into temporary files (e.g. through appending `1>tmp/stdout.txt 2>tmp/stderr.txt` to the command) and then compare. 
+
 * fetch test files from databases into a `build/data` directory
     - RNA: [https://rfam.org](https://rfam.org)
     - Protein: [https://www.rcsb.org](https://www.rcsb.org)
