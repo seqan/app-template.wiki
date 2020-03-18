@@ -43,11 +43,11 @@ User downloads and extracts a tar file and can start his/her own git project. Th
 - [x] set up directory structure
 - [x] create README files everywhere
 - [x] include SeqAn3 as submodule
-- [x] set up example header and source and main
+- [x] set up example header and source (fastq conversion) and main
 - [x] create a CMake file to build the project with seqan3
 - [x] api test
 - [x] Travis CI
-- [ ] put a small example FastQ file into `test/data/`
+- [x] put a small example FastQ file into `test/data/`
 - [ ] cli test – problem: random/float/timestamps – idea: regex option to compare output
 - [ ] coverage test
 - [ ] benchmarks
@@ -67,7 +67,5 @@ Decisions
 ## Open/current tasks
 - [x] create a design for CLI test => Jörg
 - [x] enable test file download from data bases through CMake => Marcel
-- [x] change the give_me_five example into a fastq conversion app => Mitra
 - [ ] gtest not as submodule, but fetched during CMake execution like in SeqAn3
-- [x] put a small example FastQ file into `test/data/` as basis for tests => Mitra
 - [ ] set up a coverage test in `test/coverage/`
