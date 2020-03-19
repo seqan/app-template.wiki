@@ -59,7 +59,10 @@ TEST(cli_test, formatted_stdout)
               // compare_fasta: to be implemented for std::string
 }
 ```
-**Alternative:** We can omit the `testing::internal::` functions of test and instead pipe the output into temporary files (e.g. through appending `1>tmp/stdout.txt 2>tmp/stderr.txt` to the command) and then compare. 
+
+use `std::ranges::equal(seqan3::sequence_file_input{"file1.fa"}, seqan3::sequence_file_input{"file2.fa"});` in test class
+
+~Alternative: We can omit the `testing::internal::` functions of test and instead pipe the output into temporary files (e.g. through appending `1>tmp/stdout.txt 2>tmp/stderr.txt` to the command) and then compare.~
 
 * fetch test files from databases into a `build/data` directory: [Marcel's CMake prototype](https://gist.github.com/marehr/d34f6d7e92a7ca58c37ab251a0e8e3b8)
     - RNA: [https://rfam.org](https://rfam.org)
@@ -92,12 +95,17 @@ User downloads and extracts a tar file and can start his/her own git project. Th
 - [x] api test
 - [x] Travis CI
 - [x] put a small example FastQ file into `test/data/`
-- [ ] cli test – problem: random/float/timestamps – idea: regex option to compare output
+- [x] Create a design for CLI test.
+- [ ] Implement a test class for CLI tests that captures stdout and stderr.
+- [ ] record-wise comparison of formatted files (i.e. fasta, fastq etc.)
+- [ ] cli test class – problem: random/float/timestamps – idea: regex option to compare output
 - [ ] coverage test
 - [ ] benchmarks
 - [ ] doxygen script and example tutorial
 
 Nice to have
+- [ ] User provides a directory via CMake or ENV variable where test files already exist.
+- [ ] Allow permutation of entries in Fasta files during comparison (e.g. result of multithreading).
 - [ ] clang-tidy
 - [ ] CD: create msi/tar package automatically
 - [ ] benchmarks should produce graphs for papers :)
@@ -109,7 +117,9 @@ Decisions
 - [x] add actual cookiecutter skript? maybe, but only one system
 
 ## Open/current tasks
-- [x] create a design for CLI test => Jörg
-- [x] enable test file download from data bases through CMake => Marcel
-- [ ] gtest not as submodule, but fetched during CMake execution like in SeqAn3
-- [ ] set up a coverage test in `test/coverage/`
+- [x] Implement a test class for CLI testing. => Jörg
+- [x] Enable test file download from data bases through CMake. => Marcel
+- [ ] Remove gtest as submodule. Instead fetch it during CMake execution like in SeqAn3.
+- [ ] Set up a coverage test in `test/coverage/` over `src/*.cpp` based on the api tests.
+- [ ] Create a doxygen config file and add the doxygen generation to CMake as a target.
+- [ ] Write a tutorial how to use the app and explain the options (e.g. their combinability), constraints on input files etc.
