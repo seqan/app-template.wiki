@@ -61,7 +61,7 @@ TEST(cli_test, formatted_stdout)
 ```
 **Alternative:** We can omit the `testing::internal::` functions of test and instead pipe the output into temporary files (e.g. through appending `1>tmp/stdout.txt 2>tmp/stderr.txt` to the command) and then compare. 
 
-* fetch test files from databases into a `build/data` directory
+* fetch test files from databases into a `build/data` directory: [Marcel's CMake prototype](https://gist.github.com/marehr/d34f6d7e92a7ca58c37ab251a0e8e3b8)
     - RNA: [https://rfam.org](https://rfam.org)
     - Protein: [https://www.rcsb.org](https://www.rcsb.org)
     - DNA: [https://www.ncbi.nlm.nih.gov/genome/](https://www.ncbi.nlm.nih.gov/genome/)
