@@ -64,6 +64,17 @@ use `std::ranges::equal(seqan3::sequence_file_input{"file1.fa"}, seqan3::sequenc
 
 ~Alternative: We can omit the `testing::internal::` functions of test and instead pipe the output into temporary files (e.g. through appending `1>tmp/stdout.txt 2>tmp/stderr.txt` to the command) and then compare.~
 
+**Issue:** Version check must be set off automatically for CLI tests.
+```
+/Users/jwinkler/repo/app-template/test/cli/cli_test.cpp:40: Failure
+Expected equality of these values:
+  err_str
+    Which is: "[SEQAN3 INFO] :: Thank you for using SeqAn!\n[SEQAN3 INFO] :: Do you wish to register your app for update notifications?\n[SEQAN3 INFO] :: Just send an email to support@seqan.de with your app name and version number.\n[SEQAN3 INFO] :: If you don't wish to receive further notifications, set --version-check OFF.\n\n"
+  std::string{}
+    Which is: ""
+With diff:
+```
+
 * fetch test files from databases into a `build/data` directory: [Marcel's CMake prototype](https://gist.github.com/marehr/d34f6d7e92a7ca58c37ab251a0e8e3b8)
     - RNA: [https://rfam.org](https://rfam.org)
     - Protein: [https://www.rcsb.org](https://www.rcsb.org)
