@@ -107,7 +107,7 @@ User downloads and extracts a tar file and can start his/her own git project. Th
 - [x] Travis CI
 - [x] put a small example FastQ file into `test/data/`
 - [x] Create a design for CLI test.
-- [ ] Implement a test class for CLI tests that captures stdout and stderr.
+- [x] Implement a test class for CLI tests that captures stdout and stderr.
 - [ ] record-wise comparison of formatted files (i.e. fasta, fastq etc.)
 - [ ] cli test class – problem: random/float/timestamps – idea: regex option to compare output
 - [ ] coverage test
@@ -128,8 +128,8 @@ Decisions
 - [x] add actual cookiecutter skript? maybe, but only one system
 
 ## Open/current tasks
-- [x] Implement a test class for CLI testing. => Jörg
-- [x] Enable test file download from data bases through CMake. => Marcel
+- [ ] Test names should not have underscores: [read this](https://github.com/google/googletest/blob/master/googletest/docs/faq.md#why-should-test-suite-names-and-test-names-not-contain-underscore)
+- [ ] move cli test class into a header file
 - [ ] Remove gtest as submodule. Instead fetch it during CMake execution like in SeqAn3.
 - [ ] Set up a coverage test in `test/coverage/` over `src/*.cpp` based on the api tests.
 - [ ] Create a doxygen config file and add the doxygen generation to CMake as a target.
